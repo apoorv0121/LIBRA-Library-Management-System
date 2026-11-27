@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LIBRA Library Management System">
+  <title>LIBRA — Library Management</title><link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="toast" class="toast" role="status"></div>
+  <main id="app">
+    <section class="auth-shell" id="authView">
+      <div class="auth-card">
+        <div class="brand-mark">L</div><p class="eyebrow">SMART LIBRARY PLATFORM</p>
+        <h1>Welcome to <span>LIBRA.</span></h1><p class="muted">Your books, borrowing and reading life — all in one place.</p>
+        <div class="tabs"><button class="tab active" data-auth="login">Sign in</button><button class="tab" data-auth="register">Create account</button></div>
+        <form id="authForm">
+          <div id="nameField" class="field hidden"><label>Full name</label><input name="name" autocomplete="name" placeholder="Your name"></div>
+          <div class="field"><label>Email address</label><input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+          <div class="field"><label>Password</label><input name="password" type="password" required minlength="8" autocomplete="current-password" placeholder="At least 8 characters"></div>
+          <button class="primary full" type="submit" id="authSubmit">Sign in</button>
+        </form>
+        <p class="tiny muted">New registrations receive the Student role. Admin accounts must be assigned securely by the database owner.</p>
+      </div>
+      <div class="auth-art"><div class="art-circle"></div><div class="quote">“A library is not a luxury but one of the necessities of life.”</div><span>READ · LEARN · GROW</span></div>
+    </section>
+
+    <section id="appView" class="hidden">
+      <aside class="sidebar">
+        <div class="side-brand"><span class="brand-mark small">L</span><span>LIBRA</span></div>
+        <p class="side-label">WORKSPACE</p>
+        <button class="nav active" data-page="dashboard">▦ <span>Overview</span></button>
+        <button class="nav" data-page="books">▤ <span>Book catalogue</span></button>
+        <button class="nav" data-page="loans">◷ <span>My borrowings</span></button>
+        <div class="side-bottom"><div class="user-chip"><div class="avatar" id="avatar">U</div><div><b id="sideName">User</b><small id="sideRole">Student</small></div></div><button class="logout" id="logoutBtn">↗ Sign out</button></div>
+      </aside>
+      <section class="main-area">
+        <header class="topbar"><div><p class="eyebrow">LIBRARY / <span id="crumb">OVERVIEW</span></p><h2 id="pageTitle">Overview</h2></div><div class="top-user"><span class="online-dot"></span><span id="topName">Welcome</span></div></header>
+        <div class="content">
+          <section id="dashboardPage" class="page">
+            <div class="welcome"><div><p class="eyebrow">YOUR READING SPACE</p><h2 id="welcomeTitle">Good to see you.</h2><p>Explore the collection and keep your learning moving.</p></div><div class="welcome-icon">▤</div></div>
+            <div class="stats-grid" id="statsGrid"></div>
+            <div class="section-head"><div><p class="eyebrow">DISCOVER</p><h3>Recently added books</h3></div><button class="text-btn" data-goto="books">View catalogue →</button></div>
+            <div class="book-grid" id="recentBooks"></div>
+          </section>
+          <section id="booksPage" class="page hidden">
+            <div class="section-head"><div><p class="eyebrow">THE COLLECTION</p><h3>Find your next read</h3></div><button id="addBookBtn" class="primary hidden">＋ Add book</button></div>
+            <div class="toolbar"><input id="searchBooks" placeholder="Search title, author, category or ISBN…"><select id="categoryFilter"><option value="">All categories</option></select></div>
+            <div class="book-grid" id="allBooks"></div><div class="pagination" id="pagination"></div>
+          </section>
+          <section id="loansPage" class="page hidden">
+            <div class="section-head"><div><p class="eyebrow">YOUR ACTIVITY</p><h3>Borrowing history</h3></div></div>
+            <div class="table-wrap"><table><thead><tr><th>BOOK</th><th>ISSUED</th><th>DUE DATE</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody id="loansTable"></tbody></table></div>
+          </section>
+        </div>
+      </section>
+    </section>
+  </main>
+  <dialog id="bookDialog"><form id="bookForm" method="dialog"><div class="dialog-head"><div><p class="eyebrow">LIBRARY INVENTORY</p><h3 id="dialogTitle">Add a book</h3></div><button type="button" class="close" id="closeDialog">×</button></div><input type="hidden" name="id"><div class="field"><label>Book title</label><input name="title" required maxlength="160"></div><div class="field"><label>Author</label><input name="author" required maxlength="100"></div><div class="form-row"><div class="field"><label>ISBN</label><input name="isbn"></div><div class="field"><label>Category</label><input name="category" placeholder="Technology"></div></div><div class="form-row"><div class="field"><label>Total copies</label><input name="totalCopies" type="number" min="1" value="1" required></div><div class="field"><label>Description</label><input name="description" maxlength="1000"></div></div><button class="primary full" type="submit">Save book</button></form></dialog>
+  <script src="/app.js" defer></script>
+</body></html>
