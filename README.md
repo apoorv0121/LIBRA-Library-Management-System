@@ -176,3 +176,9 @@ LIBRA/
 - Admin promotion is intentionally a database-owner operation; the public registration API cannot assign admin privileges.
 - Configure a production origin instead of permissive CORS, use HTTPS, rotate secrets and add backups before deployment.
 - Loan creation updates book inventory atomically. For strict multi-document consistency under high concurrency, use MongoDB transactions on a replica set.
+## Screenshots
+<img width="1901" height="932" alt="Screenshot 2026-11-27 211010" src="https://github.com/user-attachments/assets/1847ae5b-e99e-43e5-a2c6-269c2b6715e1" />
+<img width="1917" height="920" alt="Screenshot 2026-11-27 211021" src="https://github.com/user-attachments/assets/2fc857c1-ec08-4c13-81ef-3e28f0969818" />
+<img width="1635" height="918" alt="Screenshot 2026-11-27 211118" src="https://github.com/user-attachments/assets/14542e80-aef2-43c3-8a6a-5ea41385c7b7" />
+<img width="1915" height="925" alt="Screenshot 2026-11-27 211105" src="https://github.com/user-attachments/assets/04b9224f-21bf-40e9-bcf2-13b038618aaa" />
+
